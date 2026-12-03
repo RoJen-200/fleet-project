@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 lesson*.py
 trips_broken.json
+lesson*.sql
+.env

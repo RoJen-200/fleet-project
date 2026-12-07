@@ -1,22 +1,14 @@
-import os
 from datetime import date
 
 import psycopg
-from dotenv import load_dotenv
 from psycopg.rows import dict_row
-from pydantic import BaseModel, Field
 
-load_dotenv()
-
-
-class Trip(BaseModel):
-    vehicle: str = Field(min_length=1)
-    km: float = Field(ge=0)
-    driver: str | None = None
+from app.config import get_settings
+from app.schemas import Trip
 
 
 def get_connection() -> psycopg.Connection:
-    return psycopg.connect(os.environ["DATABASE_URL"], row_factory=dict_row)
+    return psycopg.connect(get_settings().database_url, row_factory=dict_row)
 
 
 def get_trips() -> list[Trip]:

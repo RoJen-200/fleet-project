@@ -1,30 +1,16 @@
-from datetime import date
+import logging
 
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
 
-from db import add_trip, get_totals, trips_longer_than
+from app.db import add_trip, get_totals, trips_longer_than
+from app.schemas import TripIn, TripOut, VehicleTotal
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+)
 
 app = FastAPI(title="Fleet API")
-
-
-class TripIn(BaseModel):
-    vehicle: str = Field(min_length=1)
-    driver: str | None = None
-    km: float = Field(ge=0)
-    trip_date: date
-
-
-class TripOut(BaseModel):
-    id: int
-    vehicle: str
-    km: float
-
-
-class VehicleTotal(BaseModel):
-    name: str
-    trips_count: int
-    total_km: float
 
 
 @app.get("/health")

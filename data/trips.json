@@ -1,5 +1,5 @@
 [
-  {"vehicle": "KAMAZ-01"},
+  {"vehicle": "KAMAZ-01", "km": 42.5},
   {"vehicle": "KAMAZ-02", "km": 18.0},
   {"vehicle": "KAMAZ-01", "km": 30.2},
   {"vehicle": "MAN-07", "km": 55.1},
